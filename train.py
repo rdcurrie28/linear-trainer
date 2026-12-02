@@ -15,14 +15,14 @@ def main():
 
     model = nn.Linear(15, 15)
     loss_fn = nn.L1Loss()
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+    optimizer = torch.optim.Adam(model.parameters(), lr= .01)
 
-    for step in range(300):
+    for step in range(1000):
         loss = loss_fn(model(x_train), y_train)
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
-        if (step + 1) % 50 == 0:
+        if (step + 1) % 25 == 0:
             print(f"step {step + 1}: train loss {loss.item():.4f}")
 
     model.eval()
